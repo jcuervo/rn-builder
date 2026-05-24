@@ -1,0 +1,51 @@
+# Normalize line endings across platforms. LF everywhere on checkout,
+# regardless of contributor OS. Avoids CRLF noise from Windows contributors.
+* text=auto eol=lf
+
+# Explicit text types (defensive — covers cases where autodetection guesses wrong)
+*.md          text eol=lf
+*.markdown    text eol=lf
+*.yml         text eol=lf
+*.yaml        text eol=lf
+*.json        text eol=lf
+*.toml        text eol=lf
+*.sh          text eol=lf
+*.txt         text eol=lf
+LICENSE       text eol=lf
+.gitignore    text eol=lf
+.gitattributes text eol=lf
+
+# Shell scripts must keep LF even if a Windows contributor's editor tries to convert
+*.sh          text eol=lf
+
+# Common binaries — never diff, never normalize
+*.png         binary
+*.jpg         binary
+*.jpeg        binary
+*.gif         binary
+*.webp        binary
+*.ico         binary
+*.pdf         binary
+*.zip         binary
+*.tar         binary
+*.gz          binary
+*.tgz         binary
+*.mov         binary
+*.mp4         binary
+*.woff        binary
+*.woff2       binary
+*.ttf         binary
+*.otf         binary
+
+# GitHub linguist hints — this repo is documentation, not application code.
+# Without these, linguist may misclassify based on YAML frontmatter or shell snippets.
+*.md          linguist-documentation=false
+skills/**     linguist-documentation
+agent/**      linguist-documentation
+
+# Files that should not appear in `git archive` tarballs (release downloads)
+.github/        export-ignore
+.gitignore      export-ignore
+.gitattributes  export-ignore
+CONTRIBUTING.md export-ignore
+CODE_OF_CONDUCT.md export-ignore

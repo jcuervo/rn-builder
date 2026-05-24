@@ -1,0 +1,98 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# Editors / IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+.netrwhist
+*.sublime-workspace
+*.sublime-project
+nbproject/
+.project
+.classpath
+.settings/
+
+# Logs and temp
+*.log
+logs/
+tmp/
+temp/
+
+# Claude Code per-user settings (machine-specific, not for sharing)
+.claude/settings.local.json
+.claude/*.local.*
+
+# Environment files (defensive — this repo has no app, but contributors
+# may scaffold a test Expo project inside subdirs during development)
+.env
+.env.local
+.env.*.local
+.envrc
+
+# Node / Expo artifacts (defensive — same reason as above)
+node_modules/
+dist/
+build/
+.expo/
+.expo-shared/
+web-build/
+*.tsbuildinfo
+
+# Generated native folders if a contributor runs `expo prebuild` locally
+**/ios/Pods/
+**/ios/build/
+**/ios/*.xcworkspace/xcuserdata/
+**/android/.gradle/
+**/android/build/
+**/android/app/build/
+**/android/local.properties
+
+# Secret / credential file shapes — should never be committed
+*.pem
+*.p12
+*.key
+*.keystore
+*.jks
+*.mobileprovision
+*.cer
+credentials.json
+service-account*.json
+secrets.json
+google-services.json
+GoogleService-Info.plist
+
+# Archive / scan output from the audit skills (run locally, not for sharing)
+audit-*.json
+licenses.json
+security-bundle-scan*.json
+pr-audit.json
+main-audit.json
+attribution.json
+
+# Misc
+.turbo
+.cache/
+coverage/

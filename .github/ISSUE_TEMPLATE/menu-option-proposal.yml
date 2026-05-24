@@ -1,0 +1,89 @@
+name: New menu option proposal
+description: Propose adding a vetted alternative to an existing menu (e.g., a new auth provider, state library, or styling option).
+title: "[menu] <stack-area>: add <option name>"
+labels: ["menu-option", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before opening, please confirm the option meets the contribution bar in [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md#adding-a-new-menu-option).
+
+  - type: dropdown
+    id: menu
+    attributes:
+      label: Which menu should this be added to?
+      options:
+        - stack-navigation
+        - stack-state
+        - stack-data
+        - stack-styling
+        - stack-storage
+        - stack-forms
+        - stack-lists
+        - stack-animations
+        - stack-auth
+        - stack-observability
+    validations:
+      required: true
+
+  - type: input
+    id: option-name
+    attributes:
+      label: Proposed option name
+      placeholder: "Better Auth"
+    validations:
+      required: true
+
+  - type: input
+    id: package
+    attributes:
+      label: npm package name + version
+      placeholder: "better-auth@1.x"
+    validations:
+      required: true
+
+  - type: input
+    id: repo
+    attributes:
+      label: Source repo / homepage
+      placeholder: "https://github.com/..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: differentiation
+    attributes:
+      label: What does this offer that existing options do not?
+      description: Describe the specific trade-off this option occupies. "Yet another X" is not enough — explain when a user would pick this over the current options.
+    validations:
+      required: true
+
+  - type: textarea
+    id: when-to-pick
+    attributes:
+      label: When should a user pick this?
+      description: Concrete scenarios, not generalities.
+    validations:
+      required: true
+
+  - type: textarea
+    id: when-not-to-pick
+    attributes:
+      label: When should a user NOT pick this?
+      description: Honest trade-offs. Every option has them. If you cannot list any, this option is probably not differentiated enough.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: bar
+    attributes:
+      label: Contribution bar
+      options:
+        - label: Stable release (no betas, no RCs).
+          required: true
+        - label: Active maintenance — release within the last 12 months.
+          required: true
+        - label: Compatible with the current Expo SDK on iOS and Android.
+          required: true
+        - label: I am willing to write the per-option section (Quick Pattern, When to pick, When not to pick, Deep Dive, Common Pitfalls).
+          required: true

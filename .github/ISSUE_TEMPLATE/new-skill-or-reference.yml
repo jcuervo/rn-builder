@@ -1,0 +1,68 @@
+name: New skill or reference file proposal
+description: Propose a new skill or a new reference file inside an existing skill.
+title: "[skill] <skill-name>: <short description>"
+labels: ["new-content", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New skills are a higher bar than new menu options or reference files. Read [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md#adding-a-new-skill) before opening.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type of proposal
+      options:
+        - New reference file in an existing skill
+        - New skill
+    validations:
+      required: true
+
+  - type: input
+    id: scope
+    attributes:
+      label: Skill (existing or proposed name)
+      description: For a new reference, the existing skill it belongs to. For a new skill, the proposed name in kebab-case.
+      placeholder: "rn-security-audit  OR  rn-observability"
+    validations:
+      required: true
+
+  - type: textarea
+    id: gap
+    attributes:
+      label: What workflow gap does this fill?
+      description: What can a user not currently accomplish with the existing skills?
+    validations:
+      required: true
+
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Why can no existing skill or reference be extended to cover it?
+      description: Be specific about why this needs its own home rather than being a section in an existing reference file.
+    validations:
+      required: true
+
+  - type: textarea
+    id: triggers
+    attributes:
+      label: Triggers (for new skills only)
+      description: If proposing a new skill, draft the "Apply ONLY when…" and "Do NOT apply when…" sections. Tight triggers are what keep skills from auto-firing on unrelated work.
+    validations:
+      required: false
+
+  - type: textarea
+    id: outline
+    attributes:
+      label: Proposed outline
+      description: Bullet list of the sections / reference files you would write.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: commitment
+    attributes:
+      label: Commitment
+      options:
+        - label: I am willing to author the initial content if the proposal is accepted.
+          required: true

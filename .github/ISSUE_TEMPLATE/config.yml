@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or discussion
+    url: https://github.com/jcuervo/rn-builder/discussions
+    about: For open-ended questions, ideas, or general discussion, use Discussions instead of opening an issue.
+  - name: Security issue
+    url: https://github.com/jcuervo/rn-builder/security/advisories/new
+    about: For security issues in this repo's code, open a private advisory. Do not file a public issue.

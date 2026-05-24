@@ -1,0 +1,83 @@
+name: Bug report
+description: An install command, API pattern, link, or behavior in the agent or a skill is wrong or outdated.
+title: "[bug] <short summary>"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Before filing, please confirm the issue still exists against the latest `main`.
+
+  - type: input
+    id: file
+    attributes:
+      label: File and line
+      description: Which file is wrong? Use `path:line` if possible.
+      placeholder: "skills/rn-scaffold-expo/references/stack-auth.md:124"
+    validations:
+      required: true
+
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Quote the exact text or behavior that is incorrect.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the correct behavior or content should be
+      description: If you know the fix, include it. Otherwise describe the expected outcome.
+    validations:
+      required: true
+
+  - type: input
+    id: expo-sdk
+    attributes:
+      label: Expo SDK version
+      description: Where applicable — the Expo SDK version the agent was running against when you saw the issue.
+      placeholder: "SDK 53"
+    validations:
+      required: false
+
+  - type: input
+    id: rn-version
+    attributes:
+      label: React Native version
+      placeholder: "0.81.x"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform observed on
+      multiple: true
+      options:
+        - iOS simulator
+        - iOS device
+        - Android emulator
+        - Android device
+        - Documentation only (no platform)
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Minimum steps to reproduce. For doc bugs, paste the prompt and the wrong output.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-flight
+      options:
+        - label: I confirmed this is still present on the latest `main`.
+          required: true
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
